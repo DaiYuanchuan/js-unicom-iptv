@@ -2,4 +2,4 @@
 
 #### 介绍
 
-江苏联通的IPTV源，仅限江苏联通使用
+生成带epg图标的[江苏联通的IPTV源](iptv/js-unicom-iptv.m3u)，仅限江苏联通使用
