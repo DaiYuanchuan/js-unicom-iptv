@@ -14,7 +14,6 @@ import org.apache.commons.lang3.StringUtils;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 import java.util.function.BinaryOperator;
@@ -67,7 +66,6 @@ public class JsUnicomIptvApplication {
     public static void main(String[] args) {
         List<GalaxyIptvResp> iptv = readData();
         analysisJsUnicomIptv(iptv);
-        copyEpgFile();
     }
 
     /**
@@ -275,26 +273,6 @@ public class JsUnicomIptvApplication {
                 log.error("目录{}创建失败", dirName);
             }
         }
-    }
-
-    /**
-     * 复制epg文件
-     */
-    private static void copyEpgFile() {
-        createSubDirectory("iptv/epg");
-        Path target = Paths.get("iptv/epg");
-        // 获取epg文件
-        Optional.ofNullable(JsUnicomIptvApplication.class.getClassLoader().getResource("epg"))
-                .flatMap(resource -> Optional.ofNullable(new File(resource.getPath()).listFiles()))
-                .ifPresent(files -> {
-                    for (File file : files) {
-                        Path source = file.toPath();
-                        try {
-                            Files.copy(file.toPath(), target.resolve(source.getFileName()));
-                        } catch (Exception ignored) {
-                        }
-                    }
-                });
     }
 
     /**
